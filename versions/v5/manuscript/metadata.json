@@ -1,0 +1,23 @@
+{
+  "id": "hexagon-perp-line-counterexamples",
+  "revision": 5,
+  "topic": "Quantum contextuality and finite symplectic geometry",
+  "title": "Counterexamples to Saniga et al.'s line-subgeometry conjecture and fourfold hexagon constructions",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "problem_ids": [
+    "saniga-et-al-2025-hexagon-contextuality-generalization"
+  ],
+  "abstract": "We refute the line-subgeometry conjecture in Section 4.4, p. 20 of Saniga et al., Hexagons govern three-qubit contextuality, arXiv:2312.07738v3 (Quantum 9 (2025), 1601). The configuration of all 75 isotropic lines contained in a point's perp hyperplane has contextuality degree exactly 12, whereas it shares exactly 15 lines with every classically embedded split Cayley hexagon. The intersection count requires only three lines through each ambient point. The degree follows from a general identity: for every nonzero pole in n >= 2 qubits, the full contained-line geometry of its perp has four times the degree of the full (n-1)-qubit line geometry; in four qubits this gives degree 252. We also give a 19-line counterexample of degree one. Saniga's pole-pencil refinement gives an exact intersection description on the reduced perp, with a different optimal-violation-set behavior from the full perp. For affine contexts, a local defect formula shows that each isotropic Fano plane contributes zero or four violations. The 252-context affine construction of Axel Muller and Metod Saniga and a 252-context reduced-perp support are fourfold expansions of the hexagon's points and lines, respectively. The reduced-perp minimum is 252; the affine bounds established or cited here are 192 <= d_aff <= 252, excluding the proposed value 189 in Section 6 of arXiv:2407.02928v1.",
+  "summary": "Saniga's pole-pencil refinement has degree 12 and a 12-line classical-hexagon intersection on the 60-line reduced three-qubit perp. That intersection is an optimal reduced violation set but cannot be the complete full-perp violation set. Written proofs give these statements and general degree preservation under pencil deletion. The doily parity argument is credited to Kleinmann and coauthors. The retained affine construction is credited to Axel Muller and Metod Saniga; its global degree remains bounded here by 192 and 252.",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/6715a5bea38a03c80f6c4da6de93fea88798f026/D5/S3/Quantum/Contextuality/PerpHyperplaneHexagonContextualityRefutation.lean"
+}

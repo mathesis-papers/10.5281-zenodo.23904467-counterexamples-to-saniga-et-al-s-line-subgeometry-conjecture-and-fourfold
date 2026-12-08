@@ -1,0 +1,645 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Counterexamples to Saniga et al.'s line-subgeometry conjecture and fourfold hexagon constructions},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Quantum contextuality and finite symplectic geometry; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\LL}{\mathcal L}
+\title{Counterexamples to Saniga et al.'s line-subgeometry conjecture\newline and fourfold hexagon constructions}
+\author{Haobo Ma\\{\small ChronoAI Pte Ltd, Singapore}
+\and Wenlin Zhang\\{\small National University of Singapore}\\{\small ChronoAI Pte Ltd, Singapore}}
+\date{24 November 2026\\{\small Revision 5}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refute the line-subgeometry conjecture in Section~4.4, p.~20 of Saniga et al.,
+\emph{Hexagons govern three-qubit contextuality}, arXiv:2312.07738v3
+(\emph{Quantum} \textbf{9} (2025), 1601).
+The configuration of all 75 isotropic lines contained in a point's perp
+hyperplane has contextuality degree exactly 12, whereas it shares exactly 15
+lines with every classically embedded split Cayley hexagon.
+The intersection count requires only three lines through each ambient point.
+The degree follows from a general identity: for every nonzero pole in $n\ge2$
+qubits, the full contained-line geometry of its perp has four times the degree
+of the full $(n-1)$-qubit line geometry; in four qubits this gives degree 252.
+We also give a 19-line counterexample of degree one.
+Saniga's pole-pencil refinement gives an exact intersection description on
+the reduced perp, with a different optimal-violation-set behavior from the
+full perp.
+For affine contexts, a local defect formula shows that each isotropic Fano
+plane contributes zero or four violations. The 252-context affine construction
+of Axel Muller and Metod Saniga and a 252-context reduced-perp support are
+fourfold expansions of the hexagon's points and lines, respectively.
+The reduced-perp minimum is 252; the affine bounds established or cited here
+are $192\le d_{\rm aff}\le252$, excluding the proposed value 189 in
+Section~6 of arXiv:2407.02928v1.
+\end{abstract}
+
+\section{The conjecture and the configuration}
+Saniga et al.~\cite[Section~4.4, p.~20]{saniga} propose a generalization of their
+hexagon description of contextuality for the whole three-qubit space, quadrics,
+and doilies: ``A natural generalization of these findings is that this should
+hold for any contextual sub-geometry of $\WW(5,2)$ whose contexts are lines.''
+In particular, their conjecture would imply that every contextual line family
+$C$ admits a classically embedded split Cayley hexagon $H$ with
+\begin{equation}\label{eq:conjecture}
+ d(C)=|C\cap H|.
+\end{equation}
+Here a hexagon is identified with its line set. We disprove even this numerical
+consequence; consequently the stronger proposed description of optimal violated
+contexts also fails in this generality.
+The established special-case results are unaffected.
+
+Let $V_n=(\FF^2)^n$. Write a label as
+$v=((x_1,z_1),\ldots,(x_n,z_n))$ and put
+\[
+ B(u,v)=\sum_{j=1}^n(x_jz'_j+z_jx'_j),\qquad
+ P_v=\bigotimes_{j=1}^n i^{x_jz_j}X^{x_j}Z^{z_j}.
+\]
+Thus the local labels $(0,0),(1,0),(0,1),(1,1)$ denote $I,X,Z,Y$,
+respectively. The points of $\WW(2n-1,2)$ are the nonzero labels; its
+isotropic lines are $\ell=\{u,v,u+v\}$ with $u,v$ distinct and nonzero and
+$B(u,v)=0$. Denote their set by $\LL_n$. Define $s(\ell)\in\FF$ by
+$\prod_{q\in\ell}P_q=(-1)^{s(\ell)}I$ and set
+\[
+ d(C)=\min_{f:V_n\setminus\{0\}\to\FF}
+       \bigl|\{\ell\in C:\textstyle\sum_{q\in\ell}f(q)\ne s(\ell)\}\bigr|.
+\]
+The product is order-independent since the three observables commute.
+All minima exist because the assignment sets are finite.
+
+For a nonzero $p\in V_3$, let
+\[
+ S_p=\{q\ne0:B(p,q)=0\},\qquad
+ C_p=\{\ell\in\LL_3:\ell\subseteq S_p\}.
+\]
+The family $C_p$ includes lines not through $p$. It is therefore different
+from the perpset in Muller et al.~\cite[Section~2 and Proposition~2]{muller},
+whose contexts are only the lines through the pole and whose degree is zero.
+The finite obstruction $0<d(C_{IIZ})\le12<15\le|C_{IIZ}\cap H|$ is also
+encoded in the pinned Lean declaration described in Section~\ref{sec:scope}.
+The arguments below determine both numbers exactly and transport the degree
+to every pole.
+
+\begin{theorem}\label{thm:main}
+For every nonzero $p\in V_3$, the configuration $C_p$ has 31 points, 75 lines,
+and contextuality degree 12. If $H\subseteq\LL_3$ has exactly three lines
+through each of the 63 ambient points, then $|C_p\cap H|=15$.
+In particular, \eqref{eq:conjecture} fails for $C_p$ and every classically
+embedded split Cayley hexagon.
+\end{theorem}
+
+\section{An exact degree by linear sections}
+Put $d_m=d(\LL_m)$. The following identity supplies the lower bound without
+enumerating assignments on 31 points.
+\begin{proposition}\label{prop:lift}
+For $n\ge2$ and every nonzero $p\in V_n$, let $C^{(n)}_p$ contain all isotropic
+lines in $p^\perp\setminus\{0\}$. Then $d(C^{(n)}_p)=4d_{n-1}$.
+\end{proposition}
+\begin{proof}
+First take $p=I^{\otimes(n-1)}Z$ and write $m=n-1$.
+Every label in $p^\perp$ has the form $(u,t)$ with
+$u\in V_m$ and $t\in\FF$, representing $P_u\otimes Z^t$; the pole is
+$(0,1)$. There are two types of lines. The lines through the pole are
+\[
+ \{(0,1),(u,0),(u,1)\},\qquad u\in V_m\setminus\{0\}.
+\]
+Their sign is positive. Every other line projects injectively to a line
+$\{u,v,u+v\}\in\LL_m$ and has the form
+\[
+ \{(u,a),(v,b),(u+v,a+b)\},\qquad a,b\in\FF.
+\]
+These are four distinct lifts, all with the sign of the base line because
+$Z^aZ^bZ^{a+b}=I$. This also proves that the displayed list is exhaustive:
+a line whose projection is not injective contains the pole, and otherwise
+its projected labels are distinct, nonzero, and sum to zero.
+
+For each linear functional $\lambda:V_m\to\FF$, the section
+$u\mapsto(u,\lambda(u))$ identifies a copy of the full signed geometry
+$\LL_m$ inside $C^{(n)}_p$. Any assignment on the perp violates at least
+$d_m$ lines in each section. There are $2^{2m}$ sections. A fixed non-pole
+line prescribes $\lambda(u)=a$ and $\lambda(v)=b$ on two independent
+vectors, and so belongs to exactly $2^{2m-2}$ sections. Pole lines belong
+to none. If $N$ is the number of violated non-pole lines, double counting gives
+\[
+ 2^{2m-2}N\ge2^{2m}d_m,\qquad N\ge4d_m.
+\]
+This remains valid for $m=1$, when the base line set is empty and $d_1=0$.
+
+Conversely, choose an assignment $g$ attaining $d_m$ and put
+$f(u,t)=g(u)$ for $u\ne0$ and $f(0,1)=0$. Every pole line is satisfied,
+and each base violation gives exactly four lifted violations. Thus
+$d(C^{(n)}_p)\le4d_m$, proving equality.
+
+For an arbitrary nonzero pole $p$, single-qubit Clifford gates first change
+every nonidentity factor of $P_p$ to $Z$; controlled-NOT gates reduce a product
+of $Z$ factors to one, and swaps move it to the last qubit. Thus a Clifford
+unitary induces a symplectic map $g$ taking $p$ to $I^{\otimes(n-1)}Z$.
+Write $UP_vU^\dagger=(-1)^{\tau(v)}P_{gv}$. Conjugating the product on a line
+gives
+\[
+ s(g\ell)=s(\ell)+\sum_{v\in\ell}\tau(v).
+\]
+The assignment correspondence $f'(gv)=f(v)+\tau(v)$ therefore preserves the
+violation status of every line. Since $g$ carries $C^{(n)}_p$ bijectively
+onto the coordinate perp geometry, their degrees agree. This is the signed
+Clifford transport principle of~\cite[Lemma~3]{li}, with the assignment
+correspondence made explicit here.
+\end{proof}
+
+\begin{lemma}\label{lem:doily}
+The full two-qubit line geometry has degree $d_2=3$.
+\end{lemma}
+\begin{proof}
+For completeness, Tables~\ref{tab:lines} and~\ref{tab:grids} give an explicit
+parity certificate for the familiar doily value
+\cite[Section~2, Figure~4]{saniga}. A line has sign $-1$ precisely for
+numbers 10, 13, and 14 in Table~\ref{tab:lines}; for example
+$(XX)(ZZ)(YY)=-I$. The table follows directly from
+$XY=iZ$, $YZ=iX$, $ZX=iY$, reversing the sign when two distinct
+nonidentity factors are interchanged.
+Each row of Table~\ref{tab:grids} consists of six lines in which every
+occurring point appears exactly twice and the number of negative lines is odd.
+Summing the six parity equations makes their left side zero and their right
+side one, so at least one line in each row is violated. Each of the 15 lines
+occurs in four rows. If an assignment violates $k$ lines, then $4k\ge10$,
+and integrality gives $k\ge3$. The zero assignment violates exactly the
+three negative lines, proving $d_2=3$.
+This ten-grid incidence argument is also the local lower-bound method used
+by Li, Gupta, and Ganesh~\cite[Lemma~8 and Proposition~10]{li}.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{clc@{\qquad}clc@{\qquad}clc}
+\toprule
+No.&Observables&Sign&No.&Observables&Sign&No.&Observables&Sign\\
+\midrule
+1&$XI,IX,XX$&$+$&6&$ZI,IY,ZY$&$+$&11&$XX,YZ,ZY$&$+$\\
+2&$XI,IZ,XZ$&$+$&7&$YI,IX,YX$&$+$&12&$ZX,XZ,YY$&$+$\\
+3&$XI,IY,XY$&$+$&8&$YI,IZ,YZ$&$+$&13&$ZX,YZ,XY$&$-$\\
+4&$ZI,IX,ZX$&$+$&9&$YI,IY,YY$&$+$&14&$YX,XZ,ZY$&$-$\\
+5&$ZI,IZ,ZZ$&$+$&10&$XX,ZZ,YY$&$-$&15&$YX,ZZ,XY$&$+$\\
+\bottomrule
+\end{tabular}
+\caption{All two-qubit isotropic lines, with their canonical Pauli signs.}
+\label{tab:lines}
+\end{table}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{c@{\quad}c}
+\toprule
+Six line numbers&Six line numbers\\
+\midrule
+$1,2,4,5,10,12$&$2,3,8,9,12,13$\\
+$1,2,7,8,11,14$&$4,5,7,8,13,15$\\
+$1,3,4,6,11,13$&$4,6,7,9,12,14$\\
+$1,3,7,9,10,15$&$5,6,8,9,10,11$\\
+$2,3,5,6,14,15$&$10,11,12,13,14,15$\\
+\bottomrule
+\end{tabular}
+\caption{Ten parity-contradictory grids; every line occurs four times.}
+\label{tab:grids}
+\end{table}
+
+\begin{proof}[Degree and size in Theorem~\ref{thm:main}]
+Proposition~\ref{prop:lift} and Lemma~\ref{lem:doily} give
+$d(C_p)=12$. At $IIZ$ the 31 points are the pole and two lifts of each base point.
+The 15 pole lines and 60 other lines give 75 lines in total;
+the same counts hold at every pole by the bijection in that proposition.
+The degree is pole-independent, but the number of negative lines for the
+canonical Pauli representatives is not: direct multiplication gives 12 at
+$IIZ$ and 24 at $YYY$, as the accompanying finite calculation verifies.
+At $IIZ$ the zero assignment violates exactly the four lifts of each of
+lines 10, 13, and 14.
+\end{proof}
+
+\begin{corollary}\label{cor:optimal}
+An assignment on $C_{IIZ}$ is optimal if and only if all 15 pole lines are
+satisfied and each of the 16 linear sections has exactly three violated lines.
+\end{corollary}
+\begin{proof}
+Every section has at least three violations. If there are 12 violations in
+total, the section count is at least $16\cdot3=48$ and at most
+$4\cdot12=48$. Equality forces every section to have three and every
+violation to avoid the pole. Conversely, the stated conditions give 48
+section incidences and hence $48/4=12$ total violations.
+\end{proof}
+
+\section{The intersection obstruction and its scope}
+\begin{proof}[Intersection count in Theorem~\ref{thm:main}]
+The nonzero linear functional $B(p,-)$ has a 32-element kernel, so
+$|S_p|=31$. On any isotropic line, its restriction is either zero everywhere
+or has a one-dimensional kernel. Thus every line meets $S_p$ in three or
+one points, respectively. If $H$ has degree three at every ambient point,
+counting all incidences gives $3|H|=3\cdot63$, so $|H|=63$.
+Put $k=|C_p\cap H|$. Counting incidences of $H$ with $S_p$ gives
+\[
+ 3\cdot31=3k+(63-k),\qquad k=15.
+\]
+A classically embedded split Cayley hexagon has all 63 ambient points and
+three isotropic lines through each point
+\cite[Section~2, pp.~6--7]{saniga}. It therefore satisfies the hypotheses,
+and $d(C_p)=12<15=|C_p\cap H|$ proves the contradiction.
+\end{proof}
+
+\paragraph{A surviving upper bound.}
+For any signed line family $C$ and a hexagon $H$ whose full line complement
+admits a satisfying assignment, that assignment can violate only lines of
+$C\cap H$. Hence $d(C)\le|C\cap H|$.
+Complements of classically embedded hexagons are noncontextual
+\cite{holweck}; this supplies the premise for genuine classical embeddings.
+Theorem~\ref{thm:main} shows that this upper bound can be strict for every
+such embedding simultaneously. Additional hypotheses are necessary for
+equality.
+
+\begin{corollary}\label{cor:small}
+There is a 19-line family $C$ with $d(C)=1$ and $|C\cap H|\ge3$ for every
+three-regular isotropic line family $H$ on all 63 points.
+\end{corollary}
+\begin{proof}
+Take all 15 isotropic lines through $XII$ and add the rows and columns of
+the Mermin--Peres square
+\[
+\begin{array}{ccc}
+XII&IXI&XXI\\ IZI&ZII&ZZI\\ XZI&ZXI&YYI.
+\end{array}
+\]
+Exactly two square lines contain $XII$, so the union has $15+6-2=19$
+lines. All lines through $XII$ are positive: their other two observables
+differ only by an $X$ on the first qubit and their product is $XII$.
+The square has just one negative line, $\{XXI,ZZI,YYI\}$.
+Thus the zero assignment has one violation, while the square's odd parity
+forces at least one. Finally, $H$ contains three lines through $XII$, all in
+$C$, so $|C\cap H|\ge3$.
+\end{proof}
+\paragraph{Consequences and neighboring statements.}
+Proposition~\ref{prop:lift} gives the exact degree $4d_{n-1}$ at every nonzero
+pole in $n\ge2$ qubits, not just at a coordinate pole. In particular, it gives
+degree $252$ for every full contained-line perp geometry in four qubits,
+using the known value
+$d_3=63$~\cite[Section~4.1]{saniga}. This is a statement about that perp,
+not the degree of the full four-qubit space. Table~\ref{tab:coverage}
+separates the conjecture from the neighboring assertions in its source.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{.43\linewidth}p{.50\linewidth}}
+\toprule
+Source item in arXiv:2312.07738v3&Mathematical coverage\\
+\midrule
+Section~4.4, p.~20: arbitrary contextual line subgeometries&
+Refuted by $C_p$: degree 12, intersection 15.\\
+Sections~4.1 and 4.4: full space, elliptic and hyperbolic quadrics, doilies&
+Restricted assertions retained; the coordinate doily degree 3 is reproved above.\\
+Section~4.4, pp.~20--21: skew-hexagon complements (24-line result on p.~21)&
+Not settled by the perp argument; the source's restricted result is distinct.\\
+Section~6, p.~24: four-qubit hyperbolic quadric&
+Degree 315 and classification of the 240 optimal violated sets as copies of
+$DW(5,2)$ proved subsequently by Li et al., Theorems~11 and~15~\cite{li};
+the classification uses a DRAT-certified finite enumeration.\\
+Section~6, pp.~24--25: full four-qubit space and proposed higher analogue&
+Not settled here; neither the perp formula nor the quadric theorem supplies the proposed global configuration.\\
+\bottomrule
+\end{tabular}
+\caption{Coverage of the conjecture and its neighboring source statements.}
+\label{tab:coverage}
+\end{table}
+
+\subsection{Saniga's pole-pencil refinement}\label{sec:pencil}
+Saniga's distinction between the lines through the pole and the remaining
+contained lines gives a more precise interpretation of Theorem~\ref{thm:main}.
+Put
+\[
+ A_p=\{\ell\in C_p:p\in\ell\},\qquad B_p=C_p\setminus A_p.
+\]
+The doily parity argument of Kleinmann et al.~\cite[Appendix~E]{kleinmann}
+underlies the degree-three base case. Saniga's refinement retains the 60
+lines of $B_p$ and gives the contextuality ratio $12/60=1/5$.
+
+\begin{proposition}\label{prop:pencil}
+For every nonzero three-qubit pole $p$,
+\[
+ d(A_p)=0,\qquad d(B_p)=d(C_p)=12.
+\]
+For every classically embedded split Cayley hexagon $H$,
+\[
+ |A_p\cap H|=3,\qquad |B_p\cap H|=12.
+\]
+There is an assignment on $B_p$ whose violated lines are exactly $B_p\cap H$,
+but no assignment on $C_p$ has that complete violation set.
+More generally, deleting the pole pencil preserves the full-perp degree in
+every $n\ge2$ qubits: $d(B_p^{(n)})=d(C_p^{(n)})=4d_{n-1}$.
+Every minimum-violation assignment on the full perp satisfies its pole pencil.
+\end{proposition}
+\begin{proof}
+The non-pole points on distinct lines of $A_p$ are disjoint pairs, so their
+equations can all be satisfied after choosing the pole value. The sections
+used in the proof of Proposition~\ref{prop:lift} lie entirely in $B_p^{(n)}$.
+Their count therefore gives $d(B_p^{(n)})\ge4d_{n-1}$. The same proof's
+lifted assignment attains $4d_{n-1}$ and satisfies every pole line. Clifford
+transport preserves these assertions at any pole. Thus deleting the pencil
+preserves the degree, and any optimal full-perp assignment has no pole-line
+violation. For $n=3$, $d_2=3$ gives degree 12.
+
+Exactly three lines of $H$ pass through $p$, all contained in $p^\perp$.
+Theorem~\ref{thm:main} consequently gives
+$|B_p\cap H|=15-3=12$. The complement of a classical hexagon is
+noncontextual~\cite[Section~4, Table~1]{holweck}. Restrict a satisfying
+assignment for that complement to $B_p$. Its violations lie in $B_p\cap H$;
+the degree and cardinality are both 12, so every one of these lines is
+violated.
+
+Suppose an assignment on $C_p$ had exactly this violation set. Transport to
+the coordinate pole of Proposition~\ref{prop:lift}. All pole lines would be
+satisfied. With $c=f(0,1)$, their equations give
+$f(u,1)=f(u,0)+c$. The violation bit on the lift
+$\{(u,a),(v,b),(u+v,a+b)\}$ is therefore
+\[
+ f(u,0)+f(v,0)+f(u+v,0)+s(\{u,v,u+v\}),
+\]
+independent of $a,b$. Every base line has either all four lifts violated or
+none. Since the violation set is nonempty, it would contain the lifts with
+$(a,b)=(0,0),(0,1),(1,0)$. These three lines have the distinct pairwise
+intersections $(u,0),(v,0),(u+v,1)$, forming an ordinary triangle inside $H$.
+A generalized hexagon contains no such triangle, a contradiction.
+\end{proof}
+
+Thus Saniga's reduced formulation recovers an actual optimal violation set
+and the exact degree on $B_p$. It does not identify an optimal assignment on
+the full $C_p$ with the same support. Degree preservation uses the section
+bound and its attaining assignment, not noncontextuality of $A_p$ alone.
+
+\section{Affine contexts and their local defect}\label{sec:affine}
+Let $U\le V_3$ be a three-dimensional totally isotropic vector subspace and
+write $F_U=U\setminus\{0\}$ for its seven-point Fano plane.
+There are 135 such planes and 945 affine contexts
+$A=U\setminus L$, where $L$ is a two-dimensional vector subspace of $U$.
+Equivalently, $A=F_U\setminus\ell$ for the Fano line
+$\ell=L\setminus\{0\}$. Each affine context spans its unique $U$.
+This affine-complement description is standard in three-qubit contextuality
+\cite[Section~2.2]{holweck}.
+
+For an arbitrary value assignment $a_v\in\{1,-1\}$, define the violation
+bit $e_C$ of a scalar context by
+$(-1)^{e_C}=\sigma_C\prod_{v\in C}a_v$, where
+$\prod_{v\in C}P_v=\sigma_C I$. This agrees with the earlier convention
+when $a_v=(-1)^{f(v)}$.
+The classical-hexagon theorem gives degree 63 for the 315 lines, attained
+by an assignment whose violated lines are exactly the 63 lines of a
+classically embedded split Cayley hexagon $H$
+\cite[Section~4.1]{saniga}.
+The affine 252-context construction is due to Axel Muller and Metod Saniga.
+The following local identity explains its relation to the four-qubit
+construction, without assuming an affine minimum.
+
+\begin{proposition}\label{prop:affine-local}
+For every $U$ and every assignment, there is a vector $w_U\in U$ such
+that the affine complement $A_u=\{v\in U:u(v)=1\}$, indexed by
+$0\ne u\in U^*$, is violated precisely when $u(w_U)=1$.
+Consequently its seven affine contexts have either zero or four violations.
+\end{proposition}
+\begin{proof}
+The commuting operators in $U$ have a common eigenvector. Write their
+eigenvalues as $\lambda_v$ and set $a_v\lambda_v=(-1)^{t_v}$.
+For every scalar context, the product of its eigenvalues equals its
+operator sign, so its violation bit is $\sum_{v\in C}t_v$.
+Set $w_U=\sum_{0\ne v\in U}t_vv$. Then
+\[
+ e_{A_u}=\sum_{u(v)=1}t_v
+         =\sum_{0\ne v\in U}t_vu(v)=u(w_U).
+\]
+If $w_U=0$ every bit vanishes. Otherwise exactly four linear functionals
+on the three-dimensional space take value one at $w_U$, all nonzero.
+The ratios of two systems of eigenvalues form a character of $U$.
+Changing the common eigenvector therefore changes $t$ by a linear functional and
+does not change $w_U$: for every linear functional $h$, the vector sum
+$\sum_{0\ne v\in U}h(v)v$ is zero, being the sum of the four points of
+an affine plane (or the empty sum).
+\end{proof}
+
+For a line $\ell$ in $F_U$, choose $r\in\ell$ and let $m,n$
+be the other two lines through $r$. Cancellation of $P_r^2=a_r^2=1$
+gives the useful identity
+\begin{equation}\label{eq:affine-cancellation}
+ e_{F_U\setminus\ell}=e_m+e_n\pmod2.
+\end{equation}
+All operators here commute, so no reordering sign is omitted.
+
+\section{Hexagon points give the affine support}\label{sec:affine-support}
+The three hexagon lines through a point $p$ of a classical embedding
+span a totally isotropic Fano plane $F_p=U_p\setminus\{0\}$.
+A Fano plane contains at most three hexagon lines: three nonconcurrent ones
+form an ordinary triangle, which a generalized hexagon cannot contain;
+any four Fano lines contain three nonconcurrent ones.
+Thus the 63 planes $F_p$ are distinct, since two different three-line
+pencils in one plane would give at least five hexagon lines.
+
+Each isotropic line lies in three totally isotropic Fano planes. Hence
+there are $63\cdot3=189$ incidences between hexagon lines and such planes.
+The 63 planes $F_p$ already account for all of them. The other 72 planes
+contain no hexagon line.
+
+Take an assignment whose violated lines are precisely $H$.
+In $F_p$, if $\ell$ passes through $p$, use $r=p$ in
+\eqref{eq:affine-cancellation}; both other lines are violated and the affine bit
+is zero. If $p\notin\ell$, choose any $r\in\ell$. Exactly one of
+$m,n$ is the hexagon line $rp$, giving affine bit one. Therefore
+\begin{equation}\label{eq:affine-support}
+ \begin{gathered}
+ \mathcal A_H=\{F_p\setminus\ell:p\in V_3\setminus\{0\},
+                 \ell\subseteq F_p,\ p\notin\ell\},\\
+ |\mathcal A_H|=63\cdot4=252,
+ \end{gathered}
+\end{equation}
+where $\ell$ ranges over Fano lines.
+There is no duplication because an affine context spans its ambient plane.
+All other planes have zero affine violations. Equivalently, the local
+defect in Proposition~\ref{prop:affine-local} is $w_{U_p}=p$ and vanishes on the
+other 72 planes.
+
+Every point occurs in 16 members of $\mathcal A_H$. Indeed, $p$ occurs
+in all four contexts from $F_p$. It belongs to $F_q$ for exactly the six
+hexagon neighbors $q$ of $p$, and in each of those planes it belongs to
+two of the four complements. This gives $4+6\cdot2=16$.
+
+For the Fano plane with labels
+\[
+ \{ZII,ZZZ,ZXY,ZYX,IYX,IZZ,IXY\},
+\]
+whose three distinguished lines join $ZII$ respectively to the pairs
+\[
+ \{ZZZ,IZZ\},\qquad \{ZXY,IXY\},\qquad \{ZYX,IYX\},
+\]
+the four affine complements are
+\begin{align*}
+ &\{ZII,ZXY,ZYX,ZZZ\},&&\{ZII,IXY,IZZ,ZYX\},\\
+ &\{ZII,IYX,IZZ,ZXY\},&&\{ZII,IXY,IYX,ZZZ\}.
+\end{align*}
+In particular, all four contain $ZII$.
+
+\section{Hexagon lines give the four-qubit support}\label{sec:reduced-perp}
+Choose the pole $Z\otimes I^{\otimes3}$ and remove its pencil from
+the four-qubit perp. Denote the remaining 1260-line configuration by
+$\mathcal B$. Its points are $Z^s\otimes P_v$, with $v\ne0$ and $s\in\FF$.
+Above a line $\{a,b,a+b\}$ are exactly four contexts,
+\[
+ \{Z^s\otimes P_a,\ Z^t\otimes P_b,
+                      Z^{s+t}\otimes P_{a+b}\},\qquad (s,t)\in\FF^2.
+\]
+Assign both lifts of $v$ the same value $a_v$. The product sign is the
+base line's sign, so each base-line violation gives exactly four
+violations in $\mathcal B$. A hexagon-line witness therefore gives 252.
+
+This construction is optimal. For any assignment on $\mathcal B$, restrict to
+each of the 64 sections $s=h(v)$, where $h\in V_3^*$.
+Every section is the signed 315-line configuration and hence has at least 63
+violations. Each lifted line occurs in exactly 16 sections: prescribing
+$h(a)=s$ and $h(b)=t$ imposes two independent linear conditions.
+Double counting gives $16\,\#\mathrm{violations}(\mathcal B)\ge64\cdot63$.
+Thus
+\[
+ d(\mathcal B)=4d_3=252.
+\]
+The same argument proves the fourfold identity for the reduced perp over
+any symplectic quotient of dimension at least two.
+Proposition~\ref{prop:lift} includes the pole pencil as well: its lifted
+assignment satisfies every pole line, so the full perp has the same degree.
+
+The two 252-context supports are not isomorphic as incidence structures.
+The affine support has 63 points, four points per context and point degree
+16. The lifted support has 126 points, three points per context and point
+degree six. The common count comes from the 63 hexagon points on one side
+and the 63 hexagon lines on the other, each with a four-element fiber;
+it does not by itself identify the two optimization problems.
+
+\section{Scope and the proposed affine value 189}\label{sec:affine-bounds}
+Proposition~\ref{prop:affine-local} implies that the total affine violation
+count is always divisible by four. In particular, 189 cannot be the affine
+degree proposed in Muller et al.\ \cite[Section~6]{heuristic}.
+Their pentagram incidence argument supplies a lower bound 189, not an
+attainable assignment: the 12096 pentagrams each need a violation and each
+affine context belongs to 64 pentagrams. The Fano-pentad interpretation of
+these pentagrams is described in~\cite[Sections~2--3]{pentads}.
+Combining this lower bound, divisibility and \eqref{eq:affine-support} gives
+\[
+ 192\le d_{\rm aff}\le252.
+\]
+The assertion $d_{\rm aff}=252$ needs a global lower bound beyond the
+local identity and the witness. The statements established here explain
+the common hexagon-generated support size and prove the four-qubit
+minimum, rather than transferring an affine optimality certificate.
+
+\section{Formal statements and finite certificates}\label{sec:scope}
+The immutable \href{https://github.com/the-omega-institute/trureturing/blob/6715a5bea38a03c80f6c4da6de93fea88798f026/D5/S3/Quantum/Contextuality/PerpHyperplaneHexagonContextualityRefutation.lean}{Lean source}
+is
+\begin{quote}\small\ttfamily
+D5/S3/Quantum/Contextuality/\\
+PerpHyperplaneHexagonContextualityRefutation.lean
+\end{quote}
+It defines \texttt{claim} and proves \texttt{result : $\neg$ claim}, with qualified names
+\begin{quote}\small\ttfamily
+D5.S3.Quantum.Contextuality.\\
+PerpHyperplaneHexagonContextualityRefutation.claim\\[2pt]
+D5.S3.Quantum.Contextuality.\\
+PerpHyperplaneHexagonContextualityRefutation.result
+\end{quote}
+The hyperlink fixes the source commit; \texttt{verification-scope.json} gives its full
+identifier, both qualified declaration names, and the version and digest of
+\texttt{verify.py}.
+Its \texttt{IsClassicalHexagon} predicate requires isotropic lines, degree three
+at every ambient point, no ordinary triangles, and planarity at every point.
+Every genuine classical embedding satisfies these conditions by the
+definitions in~\cite[Sections~2--3]{saniga}; the incidence proof above only
+needs isotropy and degree three at every ambient point.
+
+The declaration's proof uses the fixed pole $IIZ$, positivity of its degree,
+the upper bound 12, and the lower bound 15 on hexagon intersections.
+The exact degree, the exact intersection count for arbitrary three-regular
+line families, the transport to all poles, Proposition~\ref{prop:lift}, and
+Corollary~\ref{cor:optimal} have the written proofs given here.
+Corollary~\ref{cor:small} is likewise a written proof.
+Proposition~\ref{prop:pencil} has the written proof above. The finite
+calculation \texttt{verify-pencil.py} checks the intersection split
+$15=3+12$ at all 63 poles of the coordinate classical hexagon. At each pole,
+binary linear elimination constructs an assignment with support $B_p\cap H$
+on the reduced geometry and proves the corresponding prescribed-support
+system on the full geometry inconsistent.
+The accompanying \texttt{verify-perp.py} checks all 315 three-qubit line signs by
+two implementations (matrix multiplication and binary phase exponents), the
+15-line and ten-grid tables, every one of the $2^{15}$ two-qubit assignments,
+the 16 sections and their multiplicities, and the perp's 31 points and 75 lines.
+It also checks the intersection count on the classical coordinate model from
+\cite[equations~(13)--(14)]{saniga}.
+The pole-dependent negative-line counts are checked for all 63 poles.
+The arbitrary-$n$, arbitrary-pole identity is proved by
+the section argument, rather than inferred from these finite checks.
+The 19-line union, its signs, and its square parity are checked as well.
+
+For Sections~\ref{sec:affine}--\ref{sec:affine-bounds}, the all-assignment
+identities and the section lower bound have the written proofs given here.
+The exact checker \texttt{verify-affine.py} enumerates the 315 lines,
+135 Fano planes and 945 affine contexts; constructs an assignment with
+hexagon line support; checks its two 252-context supports and their point
+degrees; and checks all 128 assignments on each Fano plane.
+It independently checks the 1260 signs of the 315 lines and 945 affine
+contexts using explicit Pauli matrices. These finite checks determine the
+displayed witnesses, not the affine global minimum.
+The command \texttt{python3 verify.py} runs the three checkers and combines their
+results in one JSON output; the three component outputs are also supplied.
+
+\begin{thebibliography}{9}
+\bibitem{kleinmann}
+M.~Kleinmann, O.~G\"uhne, J.~R.~Portillo, J.-\AA.~Larsson, and A.~Cabello,
+\emph{Memory cost of quantum contextuality},
+New Journal of Physics \textbf{13} (2011), 113011.
+\href{https://doi.org/10.1088/1367-2630/13/11/113011}{doi:10.1088/1367-2630/13/11/113011};
+\href{https://arxiv.org/abs/1007.3650v2}{arXiv:1007.3650v2}.
+\bibitem{saniga}
+M. Saniga, F. Holweck, C. Kelleher, A. Muller, A. Giorgetti, and H. de Boutray,
+\emph{Hexagons govern three-qubit contextuality}, Quantum \textbf{9} (2025), 1601.
+\href{https://doi.org/10.22331/q-2025-01-20-1601}{doi:10.22331/q-2025-01-20-1601};
+\href{https://arxiv.org/abs/2312.07738v3}{arXiv:2312.07738v3}.
+\bibitem{muller}
+A. Muller, M. Saniga, A. Giorgetti, H. de Boutray, and F. Holweck,
+\emph{New and improved bounds on the contextuality degree of multi-qubit configurations},
+Mathematical Structures in Computer Science \textbf{34} (2024), 322--343.
+\href{https://doi.org/10.1017/S0960129524000057}{doi:10.1017/S0960129524000057};
+\href{https://arxiv.org/abs/2305.10225}{arXiv:2305.10225}.
+\bibitem{holweck}
+F. Holweck, H. de Boutray, and M. Saniga,
+\emph{Three-qubit-embedded split Cayley hexagon is contextuality sensitive},
+Scientific Reports \textbf{12} (2022), 8915.
+\href{https://doi.org/10.1038/s41598-022-13079-3}{doi:10.1038/s41598-022-13079-3}.
+\bibitem{li}
+Z. Li, A. Gupta, and V. Ganesh,
+\emph{The Four-Qubit Hyperbolic Quadric Has Contextuality Degree 315},
+\href{https://arxiv.org/abs/2610.26465v1}{arXiv:2610.26465v1} (2026).
+\bibitem{heuristic}
+A. Muller, M. Saniga, A. Giorgetti, F. Holweck, and C. Kelleher,
+\emph{A new heuristic approach for contextuality degree estimates and its
+four- to six-qubit portrayals}, Journal of Physics A: Mathematical and Theoretical
+\textbf{58} (2025), 215302.
+\href{https://doi.org/10.1088/1751-8121/add22b}{doi:10.1088/1751-8121/add22b};
+the 2024 preprint \href{https://arxiv.org/abs/2407.02928v1}{arXiv:2407.02928v1},
+Section~6.
+\bibitem{pentads}
+M. Saniga, \emph{A class of three-qubit contextual configurations located in
+Fano pentads}, Mathematics \textbf{9} (2021), 1524.
+\href{https://doi.org/10.3390/math9131524}{doi:10.3390/math9131524};
+\href{https://arxiv.org/abs/2004.07517}{arXiv:2004.07517}.
+\end{thebibliography}
+\enlargethispage{2\baselineskip}
+\medskip
+\noindent\small Licensed under Creative Commons Attribution 4.0 International
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).
+\end{document}

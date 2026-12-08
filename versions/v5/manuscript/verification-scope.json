@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "note_id": "hexagon-perp-line-counterexamples",
+  "note_revision": 5,
+  "date": "2026-11-24",
+  "problem_ids": [
+    "saniga-et-al-2025-hexagon-contextuality-generalization"
+  ],
+  "posing_source": {
+    "url": "https://arxiv.org/abs/2312.07738v3",
+    "doi": "10.22331/q-2025-01-20-1601",
+    "locator": "Section 4.4, printed page 20"
+  },
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/6715a5bea38a03c80f6c4da6de93fea88798f026/D5/S3/Quantum/Contextuality/PerpHyperplaneHexagonContextualityRefutation.lean",
+  "source_revision": "6715a5bea38a03c80f6c4da6de93fea88798f026",
+  "lean": {
+    "declaration_gid": "D5/S3/Quantum/Contextuality/PerpHyperplaneHexagonContextualityRefutation.result",
+    "claim_declaration": "D5.S3.Quantum.Contextuality.PerpHyperplaneHexagonContextualityRefutation.claim",
+    "result_declaration": "D5.S3.Quantum.Contextuality.PerpHyperplaneHexagonContextualityRefutation.result",
+    "source_path": "D5/S3/Quantum/Contextuality/PerpHyperplaneHexagonContextualityRefutation.lean",
+    "statement": "not claim",
+    "coverage": "Negation of the universal isotropic-line-family equality claim, using the fixed IIZ perp, positive contextuality degree at most 12, and hexagon intersection at least 15."
+  },
+  "written_proofs": [
+    {
+      "locator": "Theorem 1, Sections 2-3",
+      "statement": "For every nonzero three-qubit pole, the full contained-line perp has 31 points, 75 lines and degree 12, and intersects every three-regular isotropic line family on all 63 points in exactly 15 lines."
+    },
+    {
+      "locator": "Proposition 2",
+      "statement": "For every n >= 2 and every nonzero pole p, d(C_p^(n)) = 4 d(L_(n-1)); consequently every full four-qubit perp has degree 252, using the cited degree d(L_3) = 63."
+    },
+    {
+      "locator": "Lemma 3",
+      "statement": "The full two-qubit line geometry has degree 3, by ten parity grids and a matching assignment."
+    },
+    {
+      "locator": "Corollary 4",
+      "statement": "An assignment on C_IIZ is optimal exactly when it satisfies all 15 pole lines and violates exactly three lines in each of the 16 linear sections."
+    },
+    {
+      "locator": "Corollary 5",
+      "statement": "The displayed 19-line star-square union has degree one and intersects every three-regular isotropic line family on all 63 points in at least three lines."
+    },
+    {
+      "locator": "Section 3.1, Proposition 6",
+      "statement": "Deleting the pole pencil preserves the full-perp degree in every n >= 2 qubits. In three qubits the reduced geometry has degree 12 and meets every classical hexagon in 12 lines. That intersection is an optimal violation support on the reduced geometry but cannot be the complete full-perp violation support. Every optimal full-perp assignment satisfies all pole lines."
+    },
+    {
+      "locator": "Section 3, A surviving upper bound",
+      "statement": "If the full complement of H has a satisfying assignment, then every signed line family C satisfies d(C) <= |C intersect H|."
+    },
+    {
+      "locator": "Proposition 7 and equation (2)",
+      "statement": "For every isotropic three-dimensional U and every assignment, the affine violation bit is e(A_u) = u(w_U), with w_U independent of the common eigenvector; each Fano plane therefore has zero or four affine violations. The affine-complement bit equals the parity of the other two line bits through any point of the complementary line."
+    },
+    {
+      "locator": "Section 5 and equation (3)",
+      "statement": "An assignment with a classical hexagon as its line-violation support has 252 affine violations: four affine complements in each of its 63 distinct tangent Fano planes, zero in the other 72 planes. Each ambient point occurs in 16 of those contexts. The affine construction is credited to Axel Muller and Metod Saniga."
+    },
+    {
+      "locator": "Section 6",
+      "statement": "The reduced four-qubit perp has 1260 lines and degree 252 by 64 quotient sections with multiplicity 16. Its lifted 252-context support has 126 points of degree six, unlike the 63-point, degree-16, four-point affine support. The reduced-perp fourfold identity holds over every symplectic quotient of dimension at least two."
+    },
+    {
+      "locator": "Section 7",
+      "statement": "Every total affine violation count is divisible by four; the cited pentagram lower bound 189 and the explicit witness imply 192 <= d_aff <= 252, excluding 189. These arguments do not determine the exact affine minimum."
+    }
+  ],
+  "finite_checks": {
+    "perp": {
+      "program": "verify-perp.py",
+      "sha256": "a0b4d421ba979da64259b90e7fa7ef3f4152aecbb73ed0fdd2483ab168ea9681",
+      "output": "verification-perp.json",
+      "output_sha256": "f75151048afc7642ec9550fec765e002c1d0c48906ed33f98b194fd3cf6a1a29",
+      "ranges": "All 315 three-qubit line signs; 15 two-qubit lines, ten grids and all 32768 assignments; 16 sections; all 63 pole-dependent negative-line counts and coordinate-hexagon perp intersections; the 19-line witness."
+    },
+    "affine": {
+      "program": "verify-affine.py",
+      "sha256": "b6f66aba226ef774e2657b06866f3db665732c40695c497c76fb81530471ae01",
+      "output": "verification-affine.json",
+      "output_sha256": "b5a3a6b53e2077a86832c90a63dbbccb0bf752997b7ab85e038f70589eeb79c9",
+      "ranges": "315 lines, 135 Fano planes, 945 affine contexts, 128 assignments on each plane, 1260 independent Pauli sign calculations, and the two 252-context supports with their point degrees and four explicit affine complements."
+    },
+    "combined": {
+      "program": "verify.py",
+      "version": 4,
+      "sha256": "84747030fdd2ac089d087e981d54124f14a5a73d5485636a503832d63880f923",
+      "output": "verification.json",
+      "method": "Run the three standard-library Python component calculations serially and combine their JSON objects."
+    },
+    "pencil": {
+      "program": "verify-pencil.py",
+      "sha256": "dabe841c07416ad27e99a5b58f1d1be70c80d382c0a323e2fb4366e8dc9484d5",
+      "output": "verification-pencil.json",
+      "output_sha256": "10d0fe1fe2c0672404f5d2fa1cdc9a8837eef5bf3e00bb173e736670053db6e0",
+      "ranges": "All 63 poles of the coordinate classical hexagon; intersections 15=3+12; explicit reduced-support assignments and inconsistent full-support systems by binary linear elimination."
+    }
+  },
+  "cited_neighboring_result": {
+    "url": "https://arxiv.org/abs/2610.26465v1",
+    "authors": "Z. Li, A. Gupta, V. Ganesh",
+    "locator": "Theorems 11 and 15",
+    "scope": "The separate four-qubit hyperbolic quadric has degree 315 and 240 optimal violated sets isomorphic to DW(5,2); the classification uses a DRAT-certified finite enumeration."
+  }
+}

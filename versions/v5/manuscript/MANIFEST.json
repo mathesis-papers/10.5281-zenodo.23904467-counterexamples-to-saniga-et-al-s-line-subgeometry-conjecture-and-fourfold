@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "manifest_self_excluded": true,
+  "members": [
+    {
+      "path": "note.tex",
+      "bytes": 32046,
+      "sha256": "7864f1940db12ba47360cb3d5c0e914fea8389edba9704bdf98ff3a9691b3276"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3403,
+      "sha256": "4ce4ac7a05f00ad47dd8c660cf06c0b5d07cb3624e4b4a14453de45a434d4e14"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 2723,
+      "sha256": "9a7a54eb15926bfdf21f71a625ecacd01ca14675c4573f6890252b5db5be3097"
+    },
+    {
+      "path": "verification-scope.json",
+      "bytes": 6743,
+      "sha256": "8a3bd66e65482ff6d4f0006092f4c65d8e0b92f5a933217c3b080fdc9dc7053e"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 470,
+      "sha256": "84747030fdd2ac089d087e981d54124f14a5a73d5485636a503832d63880f923"
+    },
+    {
+      "path": "verify-perp.py",
+      "bytes": 8728,
+      "sha256": "a0b4d421ba979da64259b90e7fa7ef3f4152aecbb73ed0fdd2483ab168ea9681"
+    },
+    {
+      "path": "verify-affine.py",
+      "bytes": 10668,
+      "sha256": "b6f66aba226ef774e2657b06866f3db665732c40695c497c76fb81530471ae01"
+    },
+    {
+      "path": "verify-pencil.py",
+      "bytes": 2750,
+      "sha256": "dabe841c07416ad27e99a5b58f1d1be70c80d382c0a323e2fb4366e8dc9484d5"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 50907,
+      "sha256": "a38af61e653ffec7b46589f0882edb3cbd496526eac1759bae4f02aec118f935"
+    },
+    {
+      "path": "verification-perp.json",
+      "bytes": 5429,
+      "sha256": "f75151048afc7642ec9550fec765e002c1d0c48906ed33f98b194fd3cf6a1a29"
+    },
+    {
+      "path": "verification-affine.json",
+      "bytes": 2029,
+      "sha256": "b5a3a6b53e2077a86832c90a63dbbccb0bf752997b7ab85e038f70589eeb79c9"
+    },
+    {
+      "path": "verification-pencil.json",
+      "bytes": 37963,
+      "sha256": "10d0fe1fe2c0672404f5d2fa1cdc9a8837eef5bf3e00bb173e736670053db6e0"
+    }
+  ]
+}
