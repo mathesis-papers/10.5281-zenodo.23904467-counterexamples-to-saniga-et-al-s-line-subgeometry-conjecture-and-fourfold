@@ -1,0 +1,11 @@
+{
+  "current_repository": "10.5281-zenodo.23904467-counterexamples-to-saniga-et-al-s-line-subgeometry-conjecture-and-fourfold",
+  "metadata_sha256": "53e24ba6304b24bee5e7a1e71fdb55d8e0b69bd81867e236202cce1a3afb9122",
+  "original_repository": "10.5281-zenodo.23904467",
+  "path": "paper.json",
+  "revision": "c788c60916379bbcda341314e934806a3cf915d4",
+  "schema": "mathesis.publication-navigation-origin.v1",
+  "scope": "navigation only",
+  "version": 2,
+  "work": "hexagon-perp-line-counterexamples"
+}

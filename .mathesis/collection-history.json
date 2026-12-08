@@ -2,6 +2,7 @@
   "schema": "mathesis.collection-history.v1",
   "sha256": {
     "versions/v2/.mathesis/generated.json": "046cda457812774c80d6e333ebbb39283624f09444f9ae53c4bbf9cc9637e50d",
+    "versions/v2/.mathesis/navigation-origin.json": "9b87e3c954bdd2aadfd36da4bc1aff4723357825ba7ca07395b8a5ef803401a8",
     "versions/v2/CHANGELOG.md": "84288146cd900c5508c16f2e8a46e424fca086207d4c9b46a20d49c71b3bf382",
     "versions/v2/CITATION.cff": "e72f91aa5f9ca984efd82a595871fa9cecb1756d589c1865dfa5bde47f1589f5",
     "versions/v2/CONTRIBUTING.md": "fafd66e63160b2a88f433af56d2af2b0f7bf6ed2fd417d46b54446ce07c627ff",
@@ -15,6 +16,7 @@
     "versions/v2/manuscript/verify.py": "a0b4d421ba979da64259b90e7fa7ef3f4152aecbb73ed0fdd2483ab168ea9681",
     "versions/v2/paper.json": "8572c52d02407ce7cb489b189c34f26c9b7546adfa135d0807aaf2537eb4d79d",
     "versions/v2/paper.pdf": "e942ec3e50473014eab69d1192e0ca42c3b8e9d0722071409eecf5117764a1fa",
+    "versions/v2/publication/paper.json": "53e24ba6304b24bee5e7a1e71fdb55d8e0b69bd81867e236202cce1a3afb9122",
     "versions/v2/source.archive": "c6ec59a03b18b53642e22b15d1926677b8abdef80445d7309c322413a1ba2972",
     "versions/v5/.mathesis/manuscript-members.json": "f366adc50e5e8a0928c6942ca6e2788138a649afce95d8639d90317e5bb96145",
     "versions/v5/manuscript/MANIFEST.json": "71dfa748ebc3b671bf004da301a910073d034fcd5e879a14806b9d87c04b9749",
