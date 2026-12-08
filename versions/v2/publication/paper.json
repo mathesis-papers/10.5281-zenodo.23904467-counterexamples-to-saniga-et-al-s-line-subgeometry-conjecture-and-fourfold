@@ -1,0 +1,67 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 99832,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "e942ec3e50473014eab69d1192e0ca42c3b8e9d0722071409eecf5117764a1fa",
+      "sha256": "e942ec3e50473014eab69d1192e0ca42c3b8e9d0722071409eecf5117764a1fa"
+    },
+    "source": {
+      "bytes": 14641,
+      "matches_public": true,
+      "original_path": "manuscript/original-source.archive",
+      "path": "manuscript/",
+      "public_sha256": "c6ec59a03b18b53642e22b15d1926677b8abdef80445d7309c322413a1ba2972",
+      "sha256": "c6ec59a03b18b53642e22b15d1926677b8abdef80445d7309c322413a1ba2972"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We refute the line-subgeometry conjecture in Section 4.4, p. 20 of Saniga et al., Hexagons govern three-qubit contextuality, arXiv:2312.07738v3 (Quantum 9 (2025), 1601). The 75-line geometry contained in any three-qubit perp hyperplane has contextuality degree 12 but meets every classically embedded split Cayley hexagon in 15 lines. A 19-line configuration has degree 1 and intersection at least 3. Linear sections and signed Clifford transport prove that every perp in n >= 2 qubits has four times the degree of the full (n-1)-qubit line geometry; every four-qubit perp consequently has degree 252.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": "10.5281/zenodo.23904467",
+    "current_version": 2,
+    "doi": "10.5281/zenodo.23904468",
+    "lean_source": {
+      "revision": "6715a5bea38a03c80f6c4da6de93fea88798f026",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/6715a5bea38a03c80f6c4da6de93fea88798f026/D5/S3/Quantum/Contextuality/PerpHyperplaneHexagonContextualityRefutation.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 99832,
+      "sha256": "e942ec3e50473014eab69d1192e0ca42c3b8e9d0722071409eecf5117764a1fa",
+      "url": "/api/v1/collected-papers/hexagon-perp-line-counterexamples/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-11-05T08:03:31.974787703Z",
+    "record": "hexagon-perp-line-counterexamples",
+    "repository_name": "10.5281-zenodo.23904467",
+    "source": {
+      "bytes": 14641,
+      "sha256": "c6ec59a03b18b53642e22b15d1926677b8abdef80445d7309c322413a1ba2972",
+      "url": "/api/v1/collected-papers/hexagon-perp-line-counterexamples/files/source?version=2"
+    },
+    "title": "A degree-12 counterexample to Saniga et al.'s Section 4.4 line-subgeometry conjecture",
+    "versions": [
+      {
+        "previous_version": null,
+        "published_on": "2026-11-05T08:03:31.974787703Z",
+        "revision": "2",
+        "version": 2
+      }
+    ],
+    "work": "hexagon-perp-line-counterexamples"
+  }
+}

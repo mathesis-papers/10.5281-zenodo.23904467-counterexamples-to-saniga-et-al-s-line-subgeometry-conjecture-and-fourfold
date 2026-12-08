@@ -1,0 +1,106 @@
+{
+  "affine_witness": {
+    "contexts_per_point": 16,
+    "points": 63,
+    "points_per_context": 4,
+    "violations": 252
+  },
+  "coordinates": "Hermitian Pauli labels: P(x,z)=i^(x dot z) X^x Z^z; first three bits x, next three z.",
+  "coverage": "Exact finite geometry and witness checks; all local assignments on each Lagrangian plane. The affine global minimum is not determined by these checks.",
+  "geometry": {
+    "affine_contexts": 945,
+    "classical_hexagon_lines": 63,
+    "isotropic_lines": 315,
+    "lagrangian_planes": 135,
+    "points": 63
+  },
+  "hexagon_line_violations": 63,
+  "illustrated_affine_contexts": [
+    [
+      "ZII",
+      "ZXY",
+      "ZYX",
+      "ZZZ"
+    ],
+    [
+      "IXY",
+      "IZZ",
+      "ZII",
+      "ZYX"
+    ],
+    [
+      "IYX",
+      "IZZ",
+      "ZII",
+      "ZXY"
+    ],
+    [
+      "IXY",
+      "IYX",
+      "ZII",
+      "ZZZ"
+    ]
+  ],
+  "independent_pauli_sign_checks": {
+    "contexts": 1260,
+    "method": "Exact products of explicit two-by-two Pauli matrices"
+  },
+  "lagrangian_hexagon_line_count_histogram": {
+    "0": 72,
+    "3": 63
+  },
+  "lifted_perp_witness": {
+    "contexts": 1260,
+    "contexts_per_point": 6,
+    "points": 126,
+    "points_per_context": 3,
+    "violations": 252
+  },
+  "line_assignment_negative_labels": [
+    "XXI",
+    "IXX",
+    "XXX",
+    "ZIX",
+    "ZXX",
+    "IYI",
+    "XYI",
+    "IYX",
+    "XYX",
+    "ZZI",
+    "ZYI",
+    "YYI",
+    "ZZX",
+    "ZYX",
+    "YYX",
+    "XIZ",
+    "XXZ",
+    "IZZ",
+    "XZZ",
+    "IYZ",
+    "XYZ",
+    "IYY",
+    "XYY",
+    "ZZZ",
+    "ZYZ",
+    "YYZ",
+    "ZYY"
+  ],
+  "local_assignment_enumeration": {
+    "assignments_per_plane": 128,
+    "each_plane_histogram": {
+      "0": 16,
+      "4": 112
+    },
+    "planes": 135
+  },
+  "references": [
+    {
+      "locator": "Equations (13)-(14); classical embedding and Section 4.1",
+      "url": "https://arxiv.org/abs/2312.07738v3"
+    },
+    {
+      "locator": "Section 6; 945 affine contexts",
+      "url": "https://arxiv.org/abs/2407.02928v1"
+    }
+  ]
+}
