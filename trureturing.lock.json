@@ -2,8 +2,8 @@
   "schema": "trureturing-books.lock.v1",
   "repo": "the-omega-institute/trureturing",
   "branch": "dev",
-  "commit": "8a24ea4e79de962725aab9d9b49cc605fcc211d8",
-  "pinned_at": "2026-11-08T12:32:04Z",
+  "commit": "75fd571d10770117a214a76ba8ed108326592247",
+  "pinned_at": "2026-12-15T06:56:23Z",
   "declarations": {
     "D5/S3/Quantum/Contextuality/PerpHyperplaneHexagonContextualityRefutation.result": {
       "module": "D5/S3/Quantum/Contextuality/PerpHyperplaneHexagonContextualityRefutation",
